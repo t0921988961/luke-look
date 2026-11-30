@@ -23,6 +23,12 @@ test.describe("seo", () => {
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
   });
 
+  test("no Search Console tag is rendered while GOOGLE_SITE_VERIFICATION is unset", async ({ page }) => {
+    test.skip(!!process.env.GOOGLE_SITE_VERIFICATION, "the token is set for this build");
+    await page.goto("/");
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(0);
+  });
+
   test("Open Graph and the page title are localized", async ({ page }) => {
     await page.goto("/en");
     await expect(page).toHaveTitle(/Luke Cheng .*Front-end Engineer/);
@@ -50,8 +56,10 @@ test.describe("seo", () => {
   test("structured data names the person, site and profile, and llms.txt stays factual", async ({ page, request }) => {
     await page.goto("/en");
     const raw = await page.locator('script[type="application/ld+json"]').textContent();
-    const data = JSON.parse(raw ?? "{}") as { "@graph"?: { "@type": string }[] };
+    const data = JSON.parse(raw ?? "{}") as { "@graph"?: { "@type": string; "@id": string; jobTitle?: string }[] };
     expect(data["@graph"]?.map((node) => node["@type"])).toEqual(["Person", "WebSite", "ProfilePage"]);
+    expect(data["@graph"]?.map((node) => node["@id"])).toEqual([`${SITE}/#person`, `${SITE}/#website`, `${SITE}/en#profile`]);
+    expect(data["@graph"]?.[0].jobTitle).toBe("Front-end Engineer");
     expect(raw).not.toMatch(/gmail|mailto:|alumniOf|Hwa Hsia/i);
     const llms = await (await request.get("/llms.txt")).text();
     expect(llms).toMatch(/Luke Cheng|鄭宏璋/);

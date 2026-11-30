@@ -10,7 +10,7 @@ describe("buildMetadata", () => {
     const zh = buildMetadata("zh-TW");
     expect(zh.alternates?.canonical).toBe("/");
     expect(zh.alternates?.languages).toEqual({ "zh-TW": "/", en: "/en", "x-default": "/en" });
-    expect(zh.robots).toEqual({ index: true, follow: true });
+    expect(zh.robots).toEqual({ index: true, follow: true, "max-image-preview": "large" });
 
     const en = buildMetadata("en");
     expect(en.alternates?.canonical).toBe("/en");
@@ -38,6 +38,10 @@ describe("buildMetadata", () => {
     const previous = process.env.GOOGLE_SITE_VERIFICATION;
     process.env.GOOGLE_SITE_VERIFICATION = "token-123";
     expect(buildMetadata("en").verification).toEqual({ google: "token-123" });
+    process.env.GOOGLE_SITE_VERIFICATION = "  token-123\n";
+    expect(buildMetadata("zh-TW").verification).toEqual({ google: "token-123" });
+    process.env.GOOGLE_SITE_VERIFICATION = " ";
+    expect(buildMetadata("en").verification).toBeUndefined();
     delete process.env.GOOGLE_SITE_VERIFICATION;
     expect(buildMetadata("en").verification).toBeUndefined();
     if (previous) process.env.GOOGLE_SITE_VERIFICATION = previous;
@@ -63,7 +67,7 @@ describe("robots", () => {
     expect(rules[0]).toEqual({ userAgent: AI_TRAINING_CRAWLERS, disallow: "/" });
     expect(AI_TRAINING_CRAWLERS).toEqual(expect.arrayContaining(["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Bytespider"]));
     expect(rules[1]).toEqual({ userAgent: AI_ASSISTANTS, allow: "/" });
-    expect(rules[2]).toMatchObject({ userAgent: "*", allow: "/" });
+    expect(rules[2]).toEqual({ userAgent: "*", allow: "/" });
     expect(r.sitemap).toBe(`${SITE}/sitemap.xml`);
   });
 });
@@ -75,5 +79,14 @@ describe("sitemap", () => {
     expect(s[0].alternates?.languages).toEqual({ "zh-TW": `${SITE}/`, en: `${SITE}/en` });
     expect(sitemap()).toEqual(s);
     expect(JSON.stringify(s)).not.toMatch(/\/(ja|ko)\b/);
+  });
+
+  it("carries a fixed content date as lastmod and no changefreq or priority", () => {
+    for (const entry of buildSitemap()) {
+      expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Date(String(entry.lastModified)).getTime()).toBeLessThanOrEqual(Date.now());
+      expect(entry).not.toHaveProperty("changeFrequency");
+      expect(entry).not.toHaveProperty("priority");
+    }
   });
 });

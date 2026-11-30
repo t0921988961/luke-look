@@ -5,7 +5,16 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://luke-look.
 export const PERSON = {
   name: "Luke Cheng",
   nativeName: "鄭宏璋",
+  /** Romanized legal name, as on LinkedIn. Used only in structured data so name searches resolve. */
+  romanizedName: "Hung-Chang Cheng",
 };
+
+/**
+ * Date the page copy last changed meaningfully (sitemap `lastmod`, ProfilePage `dateModified`).
+ * Bump it with a content change, not with code or styling changes: Google only trusts lastmod
+ * that stays accurate.
+ */
+export const CONTENT_UPDATED = "2026-11-17";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/hung-chang-cheng-3a376ab6/",

@@ -64,7 +64,7 @@ describe("content guards", () => {
     // ~100 test files, ~500 -> 10,000+ subscriptions; plus version numbers and the copyright year.
     // 0 is the ?notrack=0 switch, not a résumé figure.
     const allowed = new Set(["0", "1", "2", "3", "4", "5", "6", "7", "9", "11", "20", "100", "500", "10,000", "2026"]);
-    const all = [...LOCALES.flatMap((l) => strings(getDictionary(l))), ...strings({ ...site, SITE_URL: "", LINKS: {}, PERIODS: [] })];
+    const all = [...LOCALES.flatMap((l) => strings(getDictionary(l))), ...strings({ ...site, SITE_URL: "", LINKS: {}, PERIODS: [], CONTENT_UPDATED: "" })];
     for (const text of all) {
       const numbers = text.replace(/i18n/g, "").match(/\d[\d,]*/g) ?? [];
       for (const n of numbers) expect(allowed, `"${n}" in "${text}"`).toContain(n.replace(/,$/, ""));

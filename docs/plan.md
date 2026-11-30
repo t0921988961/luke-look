@@ -165,7 +165,7 @@ tests/        unit/  e2e/  vrt/
 - **`sitemap.ts` and `robots.ts`:**
   - The sitemap includes only the indexable locales.
   - `robots.ts` disallows everything when `VERCEL_ENV !== "production"`.
-- **JSON-LD `Person`**, factual only: name, alternate name 鄭宏璋, job title, Taipei, `sameAs` LinkedIn and CakeResume. **No `email` property** (D1) and no GitHub.
+- **JSON-LD `Person`**, factual only: name, alternate names 鄭宏璋 and Hung-Chang Cheng, job title, Taipei, `sameAs` LinkedIn and CakeResume. **No `email` property** (D1) and no GitHub. Every locale uses the same `/#person` and `/#website` ids. No Person `image`: the OG card is not a photo, so it is the ProfilePage's `primaryImageOfPage` instead.
 - **robots.txt** also carries the AI-crawler rules from §10.7.
 - **OG images are static PNGs** in `public/og/{locale}.png` (1200×630), referenced from metadata.
   - `scripts/generate-og.mjs` renders an HTML template with the real fonts and a static horizon frame using Playwright, so the image matches the site exactly. The images are regenerated only when the tagline or name changes.
@@ -708,7 +708,8 @@ VRT arrives in M4 on purpose. Baselines taken while M1–M3 are still changing t
 2. Run `npm run fonts` if a new Chinese, Japanese or Korean character appears. CI tells you if you forget.
 3. Open a PR. Expect VRT Tier 1 to fail for the changed locales; review the diff and run **Update VRT baselines**.
 4. If the tagline or name changed, run `npm run og` to regenerate the OG images.
-5. Merge. Vercel deploys. If something is wrong, use Instant Rollback (§10.4).
+5. For a real content change, set `CONTENT_UPDATED` in `lib/site.ts` to today. It becomes the sitemap `lastmod` and the ProfilePage `dateModified`; leave it alone for code or style changes.
+6. Merge. Vercel deploys. If something is wrong, use Instant Rollback (§10.4).
 
 **Expected upkeep:**
 - Dependabot PRs about once a month, merged only when green.

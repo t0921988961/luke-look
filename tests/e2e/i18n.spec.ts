@@ -19,7 +19,7 @@ test.describe("languages", () => {
     for (const { path } of LOCALE_PAGES) {
       await page.goto(path);
       const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-      expect(robots, path).toBe(path === "/ja" || path === "/ko" ? "noindex, follow" : "index, follow");
+      expect(robots, path).toBe(path === "/ja" || path === "/ko" ? "noindex, follow" : "index, follow, max-image-preview:large");
     }
   });
 
