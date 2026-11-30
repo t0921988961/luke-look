@@ -171,7 +171,7 @@ tests/        unit/  e2e/  vrt/
   - `scripts/generate-og.mjs` renders an HTML template with the real fonts and a static horizon frame using Playwright, so the image matches the site exactly. The images are regenerated only when the tagline or name changes.
   - This replaces runtime `next/og`: Satori cannot use WOFF2 and needs CJK font files embedded, which was extra complexity for 4 images.
 - **Search Console:**
-  - Use a URL-prefix property for `https://luke-look.vercel.app/` (D2), verified with an HTML meta tag (`metadata.verification.google` from the env var `GOOGLE_SITE_VERIFICATION`). A Domain property is not possible on `vercel.app`.
+  - Use a URL-prefix property for `https://luke-look.vercel.app/` (D2). Verified with the HTML file `public/googlebf78cb8405a40182.html` (served at `/googlebf78cb8405a40182.html`). **Do not delete that file** — Google re-checks ownership and the property fails if it disappears. The meta-tag path (`metadata.verification.google` via `GOOGLE_SITE_VERIFICATION`) remains available as a fallback. A Domain property is not possible on `vercel.app`.
   - If a custom domain is added later, use a Domain property verified by DNS TXT.
   - Submit the sitemap. Bing Webmaster Tools can import from Search Console.
 - **After launch:** LinkedIn Post Inspector (it caches OG data), Rich Results Test, and Search Console's hreflang and coverage reports.
