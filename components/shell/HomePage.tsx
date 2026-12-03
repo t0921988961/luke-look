@@ -22,7 +22,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <a
         href="#main"
-        className="fixed top-3 left-3 z-[70] -translate-y-20 rounded-full bg-primary px-4 py-2 text-sm text-primary-ink focus:translate-y-0"
+        className="fixed top-3 left-3 z-[70] -translate-y-20 rounded-none bg-primary px-4 py-2 text-sm text-primary-ink focus:translate-y-0"
       >
         {t.nav.skip}
       </a>

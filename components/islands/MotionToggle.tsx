@@ -36,8 +36,8 @@ export function MotionToggle({
       }}
       className={
         variant === "text"
-          ? "inline-flex h-10 items-center rounded-full border border-white/25 px-4 text-sm text-white/80 transition-colors hover:border-white hover:text-white"
-          : "grid h-10 w-10 place-items-center rounded-full border border-line bg-surface/60 text-ink transition-colors hover:border-primary/50"
+          ? "inline-flex h-10 items-center rounded-none border border-white/25 px-4 text-sm text-white/80 transition-colors hover:border-white hover:text-white"
+          : "grid h-10 w-10 place-items-center rounded-none border border-line bg-surface/60 text-ink transition-colors hover:border-primary/50"
       }
     >
       {running ? <PauseIcon /> : <PlayIcon />}

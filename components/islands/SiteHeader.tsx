@@ -59,7 +59,7 @@ function MobileMenu({
                 className="menu-item flex items-baseline gap-4 py-3.5 text-[1.9rem] leading-tight font-bold tracking-tight text-ink"
                 style={{ "--i": i } as React.CSSProperties}
               >
-                <span className="font-mono text-xs font-normal text-primary">0{i + 1}</span>
+                <span className="label text-primary">0{i + 1}</span>
                 {labels[id]}
               </a>
             </li>
@@ -73,7 +73,7 @@ function MobileMenu({
             labels={languageLabels}
             className="flex flex-wrap gap-2"
             itemClassName={(active) =>
-              `flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
+              `flex items-center gap-2 rounded-none border px-4 py-2 text-sm transition-colors ${
                 active ? "border-primary bg-primary text-primary-ink [&_span+span]:text-primary-ink" : "border-line text-ink"
               }`
             }
@@ -193,16 +193,12 @@ export function SiteHeader({
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="mx-auto max-w-[1440px] px-3 pt-3 md:px-6">
-          <div
-            className={`flex h-14 items-center justify-between gap-4 rounded-full pr-2 pl-3 md:h-16 md:pr-3 md:pl-4 ${
-              chromeMotion ? "transition-[background-color,border-color,box-shadow] duration-500" : ""
-            } ${
-              scrolled && !menuOpen
-                ? "border border-line bg-bg/75 shadow-[var(--shadow)] backdrop-blur-xl"
-                : "border border-transparent"
-            }`}
-          >
+        <div
+          className={`border-b bg-bg/90 ${chromeMotion ? "transition-[background-color,border-color] duration-500" : ""} ${
+            scrolled && !menuOpen ? "border-line" : "border-transparent"
+          }`}
+        >
+          <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-5 md:h-16 md:px-10 xl:px-16">
             <a href="#top" onClick={() => menuOpen && close(false)} className="group flex items-center gap-2.5">
               <LogoMark animated className="h-8 w-8 transition-transform duration-500 group-hover:-rotate-6" />
               <span className="text-[15px] leading-none font-bold tracking-tight max-xs:sr-only">
@@ -223,17 +219,11 @@ export function SiteHeader({
                     <a
                       href={`#${id}`}
                       aria-current={active === id ? "true" : undefined}
-                      className={`nav-link relative rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                      className={`nav-link relative rounded-none px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                         active === id ? "text-primary" : "text-ink-2 hover:text-ink"
                       }`}
                     >
                       {labels[id]}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-warm transition-opacity ${
-                          active === id ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
                     </a>
                   </li>
                 ))}
@@ -250,7 +240,7 @@ export function SiteHeader({
               </div>
               <a
                 href="#contact"
-                className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold whitespace-nowrap text-bg transition-transform hover:-translate-y-0.5 lg:inline-flex"
+                className="hidden h-10 items-center gap-1.5 rounded-none bg-ink px-5 text-sm font-semibold whitespace-nowrap text-bg transition-colors hover:bg-primary hover:text-primary-ink lg:inline-flex"
               >
                 {labels.contact}
                 <ArrowUpRight />
@@ -261,7 +251,7 @@ export function SiteHeader({
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
                 onClick={() => (menuOpen ? close(false) : setOpen(true))}
-                className="relative grid h-11 w-11 place-items-center rounded-full bg-ink text-bg lg:hidden"
+                className="relative grid h-11 w-11 place-items-center rounded-none bg-ink text-bg lg:hidden"
               >
                 <span className="sr-only">{menuOpen ? labels.close : labels.menu}</span>
                 <span

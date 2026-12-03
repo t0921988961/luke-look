@@ -21,7 +21,7 @@ export function RootShell({
       data-theme="light"
       data-theme-pref="system"
       suppressHydrationWarning
-      className={`${className} antialiased`}
+      className={`${className} overflow-x-clip antialiased`}
     >
       {/* eslint-disable-next-line @next/next/no-head-element -- App Router root layout; the theme script must run before first paint. */}
       <head>
@@ -30,7 +30,7 @@ export function RootShell({
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
       </head>
-      <body>{children}</body>
+      <body className="overflow-x-clip">{children}</body>
     </html>
   );
 }

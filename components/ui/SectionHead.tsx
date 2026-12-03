@@ -18,7 +18,7 @@ export function SectionHead({
     <header className="grid gap-6 md:grid-cols-12 md:gap-6">
       <div className="md:col-span-12">
         <div className="flex items-center gap-4">
-          <span className="font-mono text-xs tracking-[0.16em] text-primary">({index})</span>
+          <span className="label text-primary">({index})</span>
           <span data-line className="h-px flex-1 origin-left bg-line-strong" />
         </div>
       </div>

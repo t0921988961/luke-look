@@ -76,7 +76,7 @@ export function startEmail(): () => void {
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className =
-      "inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
+      "inline-flex h-11 items-center gap-2 rounded-none border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
     copy.innerHTML = `${COPY_SVG}<span>${button.dataset.copyLabel ?? ""}</span>`;
     copy.addEventListener("click", async () => {
       const span = copy.querySelector("span");
@@ -103,7 +103,7 @@ export function startEmail(): () => void {
     const send = document.createElement("a");
     send.href = getMailtoHref();
     send.className =
-      "group inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
+      "group inline-flex h-11 items-center gap-2 rounded-none border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
     send.setAttribute("data-track", "contact_click");
     send.setAttribute("data-param-method", "email");
     send.setAttribute("data-param-location", "contact");
@@ -215,8 +215,8 @@ export function startDashboard(): () => void {
     if (theme) theme.dataset.mockTheme = dark ? "dark" : "light";
     const lang = scope.querySelector<HTMLElement>("[data-mock-lang]");
     if (lang) {
-      lang.textContent = rtl ? "RTL · עברית" : "LTR · EN";
-      lang.style.color = dark ? "#c3cde6" : "#27324f";
+      lang.textContent = rtl ? "RTL / עברית" : "LTR / EN";
+      lang.style.color = dark ? "var(--mock-chip-ink-dark)" : "var(--mock-chip-ink)";
     }
     const mode = scope.querySelector("[data-mock-mode]");
     if (mode) mode.textContent = dark ? "Dark" : "Light";

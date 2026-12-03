@@ -48,14 +48,14 @@ export function ConsentBanner({ labels }: { labels: ConsentLabels }) {
         <button
           type="button"
           onClick={() => choose("denied")}
-          className="h-11 rounded-full border border-line-strong bg-surface text-sm font-semibold text-ink"
+          className="h-11 rounded-none border border-line-strong bg-surface text-sm font-semibold text-ink"
         >
           {labels.reject}
         </button>
         <button
           type="button"
           onClick={() => choose("granted")}
-          className="h-11 rounded-full bg-primary text-sm font-semibold text-primary-ink"
+          className="h-11 rounded-none bg-primary text-sm font-semibold text-primary-ink"
         >
           {labels.accept}
         </button>

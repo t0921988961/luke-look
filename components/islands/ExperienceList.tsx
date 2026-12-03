@@ -40,27 +40,27 @@ export function ExperienceList({
             <span
               data-node
               aria-hidden="true"
-              className={`absolute top-8 left-0 grid h-4 w-4 place-items-center rounded-full border-2 md:top-10 md:left-1 ${
+              className={`absolute top-5 left-0 grid h-4 w-4 place-items-center rounded-none border-2 md:top-6 md:left-1 ${
                 i === 0 ? "border-primary bg-primary" : "border-primary bg-bg-2"
               }`}
             >
-              {i === 0 && <span className="absolute inset-[-6px] animate-ping rounded-full bg-primary/25 motion-reduce:hidden" />}
+              {i === 0 && <span className="absolute inset-[-6px] animate-ping rounded-none bg-primary/25 motion-reduce:hidden" />}
             </span>
 
             <div className="group border-b border-line">
-              <h3>
+              <h3 className="m-0">
                 <button
                   type="button"
-                  className="exp-toggle relative grid w-full grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 py-6 text-left md:grid-cols-[11rem_1fr_auto] md:items-center md:gap-x-8 md:py-8 lg:grid-cols-[13rem_1fr_16rem_auto]"
+                  className="exp-toggle relative flex w-full items-center gap-x-4 gap-y-2 py-4 text-left md:grid md:grid-cols-[11rem_1fr_auto] md:gap-x-8 lg:grid-cols-[13rem_1fr_16rem_auto]"
                   aria-expanded="false"
                   aria-controls={panelId}
                   data-more={labels.more}
                   data-less={labels.less}
                 >
-                  <span className="col-span-2 font-mono text-xs tracking-wider text-ink-2 tabular-nums md:col-span-1">
+                  <span className="shrink-0 text-xs text-ink-2 tabular-nums md:block">
                     {item.period}
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="exp-name block text-[clamp(1.35rem,2.6vw,2.25rem)] leading-tight font-bold tracking-tight text-ink transition-colors duration-300 group-hover:text-primary">
                       <HanRun text={item.company} locale={locale} />
                     </span>
@@ -69,7 +69,7 @@ export function ExperienceList({
                   <span className="hidden text-[15px] text-ink-2 lg:block">{item.role}</span>
                   <span
                     aria-hidden="true"
-                    className="exp-plus relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-ink transition-all duration-500 group-hover:border-primary group-hover:text-primary"
+                    className="exp-plus relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-none border border-line-strong text-ink transition-[border-color,color,background-color,rotate] duration-500 group-hover:border-primary group-hover:text-primary"
                   >
                     <span className="absolute h-[1.5px] w-3.5 bg-current" />
                     <span className="absolute h-3.5 w-[1.5px] bg-current" />
@@ -78,15 +78,17 @@ export function ExperienceList({
                 </button>
               </h3>
 
-              <p className="pretty pb-2 text-sm leading-relaxed text-ink-2 md:pl-[11rem] lg:pl-[13rem]">{item.summary}</p>
-              {firstBullet && (
-                <ul className="pb-5 md:pl-[11rem] lg:pl-[13rem]">
-                  <li className="pretty relative pl-5 text-[15px] leading-relaxed text-ink-2">
-                    <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-1.5 w-1.5 rounded-full bg-sky" />
-                    {firstBullet}
-                  </li>
-                </ul>
-              )}
+              <div className="relative bg-bg-2 pb-1">
+                <p className="pretty pb-2 text-sm leading-relaxed text-ink-2 md:pl-[11rem] lg:pl-[13rem]">{item.summary}</p>
+                {firstBullet && (
+                  <ul className="pb-5 md:pl-[11rem] lg:pl-[13rem]">
+                    <li className="pretty relative pl-5 text-[15px] leading-relaxed text-ink-2">
+                      <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-1.5 w-1.5 bg-sky" />
+                      {firstBullet}
+                    </li>
+                  </ul>
+                )}
+              </div>
 
               <div id={panelId} className="expand" data-open="false" inert>
                 <div>
@@ -95,7 +97,7 @@ export function ExperienceList({
                       <ul className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
                         {moreBullets.map((b) => (
                           <li key={b} className="pretty relative pl-5 text-[15px] leading-relaxed text-ink-2">
-                            <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-1.5 w-1.5 rounded-full bg-sky" />
+                            <span aria-hidden="true" className="absolute top-[0.7em] left-0 h-1.5 w-1.5 bg-sky" />
                             {b}
                           </li>
                         ))}
@@ -104,7 +106,7 @@ export function ExperienceList({
                         {item.tech.map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-full border border-line-strong bg-surface px-3 py-1 font-mono text-[11px] text-ink-2"
+                            className="rounded-none border border-line-strong bg-surface px-3 py-1 text-xs text-ink-2"
                           >
                             {tech}
                           </li>
