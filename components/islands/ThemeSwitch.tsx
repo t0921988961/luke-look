@@ -88,11 +88,11 @@ export function ThemeSwitch({ labels }: { labels: ThemeLabels }) {
       role="radiogroup"
       aria-label={labels.theme}
       onKeyDown={onKeyDown}
-      className="relative flex items-center rounded-full border border-line bg-surface/60 p-1"
+      className="relative flex items-center rounded-none border border-line bg-surface/60 p-1"
     >
       <span
         aria-hidden="true"
-        className="absolute top-1 left-1 h-8 w-8 rounded-full bg-primary transition-transform duration-500 ease-[var(--ease-out)]"
+        className="absolute top-1 left-1 h-8 w-8 rounded-none bg-primary transition-transform duration-500 ease-[var(--ease-out)]"
         style={{ transform: `translateX(${index * 2}rem)` }}
       />
       {ORDER.map((id, i) => {
@@ -111,7 +111,7 @@ export function ThemeSwitch({ labels }: { labels: ThemeLabels }) {
             title={labels[id]}
             data-theme-option={id}
             onClick={(e) => select(id, e)}
-            className={`relative z-10 grid h-8 w-8 place-items-center rounded-full text-[15px] transition-colors ${
+            className={`relative z-10 grid h-8 w-8 place-items-center rounded-none text-[15px] transition-colors ${
               checked ? "text-primary-ink" : "text-muted hover:text-ink"
             }`}
           >

@@ -75,7 +75,7 @@
   --display-weight: 700;
   --display-optical: 96;
 
-  /* Project aliases — Specimen oat paper, warm near-black, one ink-blue signal */
+  /* Project aliases: Specimen oat paper, warm near-black, one ink-blue signal */
   --bg: oklch(96.5% 0.016 82);
   --bg-2: oklch(93.5% 0.02 80);
   --surface: oklch(98% 0.01 82);

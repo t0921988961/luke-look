@@ -8,7 +8,6 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
     <html lang="zh-Hant-TW">
       <body>
         <main className="flex min-h-[100svh] flex-col items-start justify-center gap-6 px-5 md:px-16">
-          <p className="label text-primary">(error)</p>
           <h1 className="display text-[clamp(2.2rem,6vw,4.5rem)] text-ink">發生了一點問題。</h1>
           <p lang="en" className="text-xl font-semibold text-ink-2">
             Something went wrong.

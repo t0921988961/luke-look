@@ -1,0 +1,37 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "portfolio-kept",
+  "theme": "specimen",
+  "axes": "light/high-contrast-sans/cool",
+  "hero": "Banner",
+  "nav": "edge-masthead",
+  "footer": "letter-close",
+  "imagery": "product-mock",
+  "photos": [],
+  "entry": "hire portfolio Specimen pass",
+  "fingerprint": "portfolio-banner-masthead-letter-type-mock",
+  "sections": [
+   "hero",
+   "about",
+   "experience",
+   "work",
+   "approach",
+   "skills",
+   "contact"
+  ],
+  "signature": "claim with ink-blue guide underline",
+  "waived": [
+   "8",
+   "37",
+   "38iii",
+   "47b",
+   "58",
+   "80"
+  ],
+  "prompt": "personal portfolio Taiwan frontend engineer hire",
+  "date": "2026-12-03"
+ }
+]

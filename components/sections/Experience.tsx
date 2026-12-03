@@ -7,7 +7,9 @@ import { SectionHead } from "@/components/ui/SectionHead";
 export function Experience({ t, locale }: { t: Dict["experience"]; locale: Locale }) {
   const items = t.items.map((item, i) => ({
     ...item,
-    period: `${PERIODS[i].from} — ${PERIODS[i].to ?? t.present}`,
+    // Slash keeps CJK date ranges readable without Latin em/en dash (Hallmark 19)
+    // and stays inside the committed Noto subset (unlike U+FF5E).
+    period: `${PERIODS[i].from} / ${PERIODS[i].to ?? t.present}`,
     tech: EXPERIENCE_TECH[i],
   }));
 

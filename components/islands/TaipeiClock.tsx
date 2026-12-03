@@ -15,7 +15,7 @@ export function TaipeiClock({ label }: { label: string }) {
   }, []);
 
   return (
-    <p className="label flex items-center gap-2">
+    <p className="label flex items-center gap-2 text-muted">
       <span>{label}</span>
       <span data-clock className="text-ink tabular-nums">
         {time ?? "--:--"}

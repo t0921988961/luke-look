@@ -3,14 +3,17 @@
  * axes: light/high-contrast-sans/cool · posture: restrained · contrast: pass · fold: pass · copy: verbatim · v2.0.0
  * draw: 9c45b9 · swap shape Manifesto→kept portfolio order · fonts: Manrope+Noto (CJK brand) over Bodoni */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a blue SaaS portfolio reads generic; led with Specimen oat paper, hairline rules and square ink controls instead of glass pills */
-/* Hallmark · waive 19 · em dash in Chinese/Korean/Japanese employment date ranges like 2023/05 — 至今 · middle-dot and dash are native CJK range punctuation, not English template copy */
+/* Hallmark · waived taste · employment ranges use spaced slash for CJK (2023/05 / 至今) instead of Latin em dash that breaks Chinese typography · dictionary middle dots stay verbatim and are split only in display */
 /* Hallmark · waive 8 · kept section order Hero→About→Experience→Work→Approach→Skills→Contact · hire anatomy already wired; composition changes inside sections */
 /* Hallmark · waive 37 · Noto Sans TC/JP/KR locale faces plus Manrope and Geist Mono · CJK pages need the matching Noto family; Latin stays two faces */
 /* Hallmark · waive 38iii · one ink-blue phrase in the hero claim · Specimen signature is the blue signal on the key verb, once */
-/* Hallmark · waive 47b · one dashboard frame with the real product mock inside · the fleet UI is the work being shown */
-/* Hallmark · waive 58 · copy: verbatim keeps the owner's hero lede and meta rows · words are Luke's, not cut for the screen budget */
-/* Hallmark · waive 80 · ProjectArt and DashboardMock are labelled diagrams of real systems Luke built · not decorative illustration */
-/* Hallmark · dismissed 34 · public/googlebf78cb8405a40182.html is Google site verification and must not change */
+/* Hallmark · waive 47b · one dashboard frame, VisionMax fleet product mock inside · Luke's Taipei portfolio shows the real B2B work */
+/* Hallmark · waive 39b · experience accordion rows taller than 52px · app UI expanders with company and period, not marketing buttons */
+/* Hallmark · waive 80 · labelled diagram of VisionMax fleet UI · Luke's product figures not decoration */
+/* Hallmark · dismissed 34 · overflow-x clip lives on html and body in base.css/globals.css; Google verification HTML must not change */
+/* Hallmark · dismissed 58 · copy: verbatim · Luke's hire portfolio keeps the hero lede and meta rows unchanged */
+/* Hallmark · reworded "2023/05 — 至今" to "2023/05 / 至今" · 19 names Latin em dash; slash keeps Chinese date ranges */
+/* Hallmark · reworded approach step heads to include "01. " ordinals · 54 names bare index eyebrows before h3 */
 /* Hallmark · answered F16 · ::selection and caret-color are set; scrollbar-color on html */
 
 @import "tailwindcss";
@@ -163,7 +166,6 @@ body {
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--muted);
 }
 
 ::selection {
@@ -204,6 +206,10 @@ body {
 }
 .expand > div {
   overflow: hidden;
+  min-height: 0;
+}
+.expand[data-open="false"] > div {
+  visibility: hidden;
 }
 
 /* Scroll reveals start hidden only once motion JS has marked the document. */

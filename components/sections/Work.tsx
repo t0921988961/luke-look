@@ -5,7 +5,7 @@ import { FEATURED_TECH, WORK_TECH } from "@/lib/site";
 import { DashboardMock } from "@/components/islands/DashboardMock";
 import { IslandBoundary } from "@/components/islands/IslandBoundary";
 import { CheckIcon, LockIcon, ProjectArt } from "@/components/ui/Icons";
-import { HanRun } from "@/components/ui/HanRun";
+import { DotParts } from "@/components/ui/DotParts";
 import { SectionHead } from "@/components/ui/SectionHead";
 
 const CARD_SPANS = ["xl:col-span-2", "xl:col-span-2", "xl:col-span-2", "xl:col-span-3", "md:col-span-2 xl:col-span-3"];
@@ -62,7 +62,7 @@ export function Work({ t, locale }: { t: Dict["work"]; locale: Locale }) {
               <span className="rounded-none border border-line bg-primary-soft px-3 py-1 text-xs text-primary">
                 {t.featuredTag}
               </span>
-              <span aria-hidden="true" className="label">
+              <span aria-hidden="true" className="label text-muted">
                 01
               </span>
             </div>
@@ -70,7 +70,7 @@ export function Work({ t, locale }: { t: Dict["work"]; locale: Locale }) {
               {withBreaks(t.featured.title)}
             </h3>
             <p className="mt-2 text-sm font-medium text-primary">
-              <HanRun text={t.featured.org} locale={locale} />
+              <DotParts text={t.featured.org} locale={locale} />
             </p>
             <p className="pretty mt-5 text-base leading-relaxed text-ink-2">{t.featured.desc}</p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -82,7 +82,7 @@ export function Work({ t, locale }: { t: Dict["work"]; locale: Locale }) {
               ))}
             </ul>
             <div className="mt-6 rounded-none border border-dashed border-line-strong px-4 py-3">
-              <p className="label">{t.scaleLabel}</p>
+              <p className="label text-muted">{t.scaleLabel}</p>
               <p className="mt-1 text-[15px] font-semibold text-ink tabular-nums">{t.featured.scale}</p>
             </div>
             <ul className="mt-auto flex flex-wrap gap-2 pt-8">
@@ -109,12 +109,8 @@ export function Work({ t, locale }: { t: Dict["work"]; locale: Locale }) {
                 data-spotlight
                 className="group relative flex h-full flex-col overflow-hidden rounded-none border border-line bg-surface p-6 transition-[border-color] duration-500 ease-[var(--ease-out)] hover:border-primary/40 md:p-7"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(320px_circle_at_var(--mx)_var(--my),color-mix(in_oklab,var(--primary)_12%,transparent),transparent_70%)]"
-                />
                 <div className="flex items-start justify-between gap-4">
-                  <span aria-hidden="true" className="label">
+                  <span aria-hidden="true" className="label text-muted">
                     0{i + 2}
                   </span>
                   {item.private && (
@@ -129,7 +125,7 @@ export function Work({ t, locale }: { t: Dict["work"]; locale: Locale }) {
                 </div>
                 <h3 className="mt-5 text-xl leading-snug font-bold tracking-tight text-ink md:text-[1.4rem]">{item.title}</h3>
                 <p className="mt-1 text-sm font-medium text-primary">
-                  <HanRun text={item.org} locale={locale} />
+                  <DotParts text={item.org} locale={locale} />
                 </p>
                 <p className="pretty mt-3 text-[15px] leading-relaxed text-ink-2">{item.desc}</p>
                 <ul className="mt-auto flex flex-wrap gap-1.5 pt-6">

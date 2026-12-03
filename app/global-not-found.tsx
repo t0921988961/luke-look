@@ -27,8 +27,7 @@ export default function GlobalNotFound() {
           </Link>
 
           <div className="mx-auto flex w-full max-w-[1312px] flex-1 flex-col justify-center py-16">
-            <p className="label text-primary">(404)</p>
-            <h1 className="display mt-6 text-[clamp(2.6rem,8vw,6.5rem)] text-ink">找不到這個頁面。</h1>
+            <h1 className="display text-[clamp(2.6rem,8vw,6.5rem)] text-ink">找不到這個頁面。</h1>
             <p lang="en" className="mt-3 text-[clamp(1.25rem,3vw,2rem)] font-semibold tracking-tight text-ink-2">
               This page doesn’t exist.
             </p>

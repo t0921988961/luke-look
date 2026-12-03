@@ -1,0 +1,11 @@
+{
+  "project": "luke-look",
+  "framework": "Next.js 16 + React 19 + Tailwind 4",
+  "fonts": ["Manrope", "Geist Mono", "Noto Sans TC/JP/KR"],
+  "tokens": "app/globals.css :root + app/tokens.css Specimen map",
+  "preserved": ["all dictionary copy", "routes zh/en/ja/ko", "SEO metadata/sitemap/robots/jsonld", "google verification file", "handlers/analytics/consent"],
+  "introduced": ["Specimen oat/ink-blue system", "square controls", "hairline rules", "edge masthead"],
+  "genre": "editorial",
+  "theme": "specimen",
+  "depth": "full redesign"
+}

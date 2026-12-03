@@ -78,7 +78,7 @@ export function Skills({ t, locale, translationNote = "" }: { t: Dict["skills"];
 
           <div data-reveal className="mt-16 grid gap-6 border-t border-line pt-8 text-sm md:grid-cols-12 md:gap-6">
             <div className="md:col-span-5">
-              <h3 className="label">{t.langTitle}</h3>
+              <h3 className="label text-muted">{t.langTitle}</h3>
               <ul className="mt-3 grid gap-1.5">
                 {t.langs.map((l) => (
                   <li key={l.name} className="flex flex-wrap gap-x-3 text-ink-2">

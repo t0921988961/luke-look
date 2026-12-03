@@ -27,8 +27,10 @@ export function Approach({ t, locale }: { t: Dict["approach"]; locale: Locale })
                 data-active={i === 0}
                 className="approach-step flex min-h-[34vh] flex-col justify-center border-t border-line py-10 md:min-h-[58vh]"
               >
-                <span className="label text-primary">0{i + 1}</span>
-                <h3 className="display mt-4 text-[clamp(1.7rem,3.2vw,2.75rem)] text-ink">{s.title}</h3>
+                <h3 className="display text-[clamp(1.7rem,3.2vw,2.75rem)] text-ink">
+                  <span className="text-primary">{`0${i + 1}. `}</span>
+                  {s.title}
+                </h3>
                 <p className="pretty mt-4 max-w-md text-base leading-relaxed text-ink-2 md:text-[17px]">{s.body}</p>
               </li>
             ))}

@@ -154,7 +154,7 @@ export function DashboardMock({ note }: { note: string }) {
           </div>
         </div>
       </div>
-      <figcaption className="label mt-3 flex items-center gap-2 text-xs">
+      <figcaption className="label mt-3 flex items-center gap-2 text-xs text-muted">
         <span aria-hidden="true" className="h-3 w-px bg-line-strong" />
         {note}
       </figcaption>

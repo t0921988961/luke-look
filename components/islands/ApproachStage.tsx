@@ -83,7 +83,7 @@ export function ApproachStage({ count }: { count: number }) {
           </g>
         </svg>
       </div>
-      <p aria-hidden="true" className="mt-2 hidden text-center font-mono text-xs tracking-[0.2em] text-muted md:block">
+      <p aria-hidden="true" className="label mt-2 hidden text-center text-muted md:block">
         <span data-approach-index="" className="text-primary tabular-nums">
           01
         </span>{" "}
