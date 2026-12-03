@@ -48,7 +48,7 @@ export function LanguageLinks({
               className={itemClassName(active)}
             >
               <span>{labels[l].label}</span>
-              <span className="font-mono text-[11px] tracking-wider text-muted uppercase" aria-hidden="true">
+              <span className="text-xs text-muted" aria-hidden="true">
                 {localeCode(l)}
               </span>
             </a>
@@ -105,14 +105,14 @@ export function LanguageSwitch({
         aria-controls={listId}
         aria-label={buttonLabel}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface/60 pr-4 pl-3 text-sm font-medium text-ink transition-colors hover:border-primary/50"
+        className="flex h-10 items-center gap-2 rounded-none border border-line bg-surface/60 pr-4 pl-3 text-sm font-medium text-ink transition-colors hover:border-primary/50"
       >
         <GlobeIcon className="text-[17px] text-primary" />
         <span>{labels[current].short}</span>
       </button>
       <div
         id={listId}
-        className={`absolute top-full right-0 mt-2 min-w-44 origin-top-right rounded-2xl border border-line bg-surface p-1.5 shadow-[var(--shadow)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out)] ${
+        className={`absolute top-full right-0 mt-2 min-w-44 origin-top-right rounded-none border border-line bg-surface p-1.5 shadow-[var(--shadow)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out)] ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
       >
@@ -120,7 +120,7 @@ export function LanguageSwitch({
           current={current}
           labels={labels}
           itemClassName={(active) =>
-            `flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
+            `flex w-full items-center justify-between gap-6 rounded-none px-3 py-2 text-left text-sm transition-colors ${
               active ? "bg-primary-soft text-primary" : "text-ink hover:bg-bg-2"
             }`
           }

@@ -48,7 +48,7 @@ export function MotionRoot() {
       <div
         ref={ring}
         aria-hidden="true"
-        className="vrt-hide pointer-events-none fixed top-0 left-0 z-[80] hidden h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/50 transition-[width,height,background-color,border-color] duration-300 data-[hot=true]:h-14 data-[hot=true]:w-14 data-[hot=true]:border-primary data-[hot=true]:bg-primary/10"
+        className="vrt-hide pointer-events-none fixed top-0 left-0 z-[80] hidden h-9 w-9 -translate-x-1/2 -translate-y-1/2 scale-100 rounded-none border border-primary/50 transition-[transform,background-color,border-color] duration-300 data-[hot=true]:scale-150 data-[hot=true]:border-primary data-[hot=true]:bg-primary/10"
       />
       <div
         ref={dot}

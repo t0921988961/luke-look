@@ -14,6 +14,22 @@ const PRIMARY_LINKS = [
   { label: "CakeResume", href: LINKS.cake, method: "cakeresume" },
 ] as const;
 
+/** Split dictionary middle-dot strings for display without changing the source string. */
+function DotParts({ text }: { text: string }) {
+  const parts = text.split(" · ");
+  if (parts.length === 1) return <>{text}</>;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      {parts.map((part, i) => (
+        <span key={i} className="inline-flex items-center gap-2.5">
+          {i > 0 ? <span aria-hidden="true" className="hidden h-3 w-px bg-white/30 sm:block" /> : null}
+          <span>{part}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** The closing card: the Contact section plus the page footer, which share one surface. */
 export function ContactFooter({
   t,
@@ -34,11 +50,7 @@ export function ContactFooter({
 }) {
   return (
     <footer id="site-footer" className="px-2 pb-2 md:px-4 md:pb-4">
-      <div className="relative isolate overflow-hidden rounded-[28px] bg-deep text-white md:rounded-[40px]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 [background:radial-gradient(80%_60%_at_75%_100%,rgb(255_150_110/0.28),transparent_60%),radial-gradient(70%_70%_at_10%_0%,rgb(90_140_255/0.45),transparent_60%),linear-gradient(180deg,var(--deep),var(--deep-2))]"
-        />
+      <div className="relative isolate overflow-hidden rounded-none bg-deep text-white">
         <div className="absolute inset-x-0 bottom-0 -z-10 h-[62%]">
           <LazyHorizon variant="contact" className="h-full w-full" />
         </div>
@@ -47,9 +59,11 @@ export function ContactFooter({
           <div className="mx-auto max-w-[1312px]">
             <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20">
               <div className="flex items-center gap-4">
-                <span className="font-mono text-xs tracking-[0.16em] text-sky">(06)</span>
+                <span className="label text-sky">(06)</span>
                 <span data-line className="h-px flex-1 origin-left bg-white/20" />
-                <span className="font-mono text-xs tracking-[0.16em] text-white/70 uppercase">{t.eyebrow}</span>
+                <span className="label text-white/70">
+                  <DotParts text={t.eyebrow} />
+                </span>
               </div>
 
               <h2 id="contact-title" data-split className="display mt-10 text-[clamp(3rem,10vw,9.5rem)] text-white md:mt-14">
@@ -69,7 +83,7 @@ export function ContactFooter({
                       data-track="contact_click"
                       data-param-method={l.method}
                       data-param-location="contact"
-                      className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-deep transition-transform duration-300 hover:-translate-y-0.5"
+                      className="group inline-flex h-12 items-center gap-2 rounded-none bg-white px-6 text-[15px] font-semibold text-deep transition-transform duration-300 hover:-translate-y-0.5"
                     >
                       {l.label}
                       <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -89,7 +103,7 @@ export function ContactFooter({
                   data-copy-label={t.copy}
                   data-copied-label={t.copied}
                   data-send-label={t.send}
-                  className="inline-flex h-12 w-fit items-center gap-2 rounded-full border border-white/30 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white"
+                  className="inline-flex h-12 w-fit items-center gap-2 rounded-none border border-white/30 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white"
                 >
                   <MailIcon className="text-[17px] text-sky" />
                   <span data-email-label="">{t.reveal}</span>
