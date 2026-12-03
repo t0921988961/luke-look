@@ -13,8 +13,8 @@ export function LogoMark({
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3a6cff" />
-          <stop offset="1" stopColor="#1739b8" />
+          <stop offset="0" stopColor="var(--logo-stop-0)" />
+          <stop offset="1" stopColor="var(--logo-stop-1)" />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill={`url(#${gradientId})`} />
@@ -22,12 +22,12 @@ export function LogoMark({
         data-logo-stroke={animated ? "" : undefined}
         d="M9.8 8.5V22.5H17.8"
         fill="none"
-        stroke="#fff"
+        stroke="var(--logo-mark)"
         strokeWidth="3.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle data-logo-dot={animated ? "" : undefined} cx="22.3" cy="22.5" r="2.3" fill="#ff7a57" />
+      <circle data-logo-dot={animated ? "" : undefined} cx="22.3" cy="22.5" r="2.3" fill="var(--logo-dot)" />
     </svg>
   );
 }

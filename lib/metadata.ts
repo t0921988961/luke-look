@@ -13,8 +13,8 @@ import { CONTENT_UPDATED, PERSON, SITE_URL } from "./site";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#060a14" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1e6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1512" },
   ],
 };
 

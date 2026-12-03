@@ -59,7 +59,7 @@ function MobileMenu({
                 className="menu-item flex items-baseline gap-4 py-3.5 text-[1.9rem] leading-tight font-bold tracking-tight text-ink"
                 style={{ "--i": i } as React.CSSProperties}
               >
-                <span className="font-mono text-xs font-normal text-primary">0{i + 1}</span>
+                <span className="label text-primary">0{i + 1}</span>
                 {labels[id]}
               </a>
             </li>
@@ -84,7 +84,11 @@ function MobileMenu({
             <ThemeSwitch labels={labels} />
             <MotionToggle pause={labels.pause} play={labels.play} />
           </div>
-          <a href="#contact" onClick={closeForLink} className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+          <a
+            href="#contact"
+            onClick={closeForLink}
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-ink"
+          >
             {labels.contact} <ArrowUpRight />
           </a>
         </div>
@@ -189,95 +193,79 @@ export function SiteHeader({
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-out)] ${
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/90 backdrop-blur transition-transform duration-500 ease-[var(--ease-out)] ${
+          chromeMotion && scrolled && !menuOpen ? "shadow-[var(--shadow)]" : ""
+        } ${hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"}`}
       >
-        <div className="mx-auto max-w-[1440px] px-3 pt-3 md:px-6">
-          <div
-            className={`flex h-14 items-center justify-between gap-4 rounded-full pr-2 pl-3 md:h-16 md:pr-3 md:pl-4 ${
-              chromeMotion ? "transition-[background-color,border-color,box-shadow] duration-500" : ""
-            } ${
-              scrolled && !menuOpen
-                ? "border border-line bg-bg/75 shadow-[var(--shadow)] backdrop-blur-xl"
-                : "border border-transparent"
-            }`}
-          >
-            <a href="#top" onClick={() => menuOpen && close(false)} className="group flex items-center gap-2.5">
-              <LogoMark animated className="h-8 w-8 transition-transform duration-500 group-hover:-rotate-6" />
-              <span className="text-[15px] leading-none font-bold tracking-tight max-xs:sr-only">
-                Luke Cheng
-                <span
-                  className={locale === "zh-TW" ? "ml-1.5 font-normal text-muted" : "han-name ml-1.5 font-normal text-muted"}
-                  lang={locale === "zh-TW" ? undefined : "zh-Hant-TW"}
-                >
-                  鄭宏璋
-                </span>
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-5 md:h-16 md:px-10 xl:px-16">
+          <a href="#top" onClick={() => menuOpen && close(false)} className="group flex items-center gap-2.5">
+            <LogoMark animated className="h-8 w-8 transition-transform duration-500 group-hover:-rotate-6" />
+            <span className="text-[15px] leading-none font-bold tracking-tight max-xs:sr-only">
+              Luke Cheng
+              <span
+                className={locale === "zh-TW" ? "ml-1.5 font-normal text-muted" : "han-name ml-1.5 font-normal text-muted"}
+                lang={locale === "zh-TW" ? undefined : "zh-Hant-TW"}
+              >
+                鄭宏璋
               </span>
-            </a>
+            </span>
+          </a>
 
-            <nav aria-label={labels.primary} className="hidden lg:block">
-              <ul className="flex items-center gap-1">
-                {SECTIONS.slice(0, 5).map((id) => (
-                  <li key={id}>
-                    <a
-                      href={`#${id}`}
-                      aria-current={active === id ? "true" : undefined}
-                      className={`nav-link relative rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                        active === id ? "text-primary" : "text-ink-2 hover:text-ink"
-                      }`}
-                    >
-                      {labels[id]}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-warm transition-opacity ${
-                          active === id ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <nav aria-label={labels.primary} className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {SECTIONS.slice(0, 5).map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={active === id ? "true" : undefined}
+                    className={`nav-link relative rounded-md px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                      active === id ? "text-primary" : "text-ink-2 hover:text-ink"
+                    }`}
+                  >
+                    {labels[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className="flex items-center gap-2">
-              <LanguageSwitch current={locale} labels={languageLabels} buttonLabel={labels.languageButton} />
-              <div className="hidden lg:block">
-                <MotionToggle pause={labels.pause} play={labels.play} />
-              </div>
-              <div className="hidden lg:block">
-                <ThemeSwitch labels={labels} />
-              </div>
-              <a
-                href="#contact"
-                className="hidden h-10 items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold whitespace-nowrap text-bg transition-transform hover:-translate-y-0.5 lg:inline-flex"
-              >
-                {labels.contact}
-                <ArrowUpRight />
-              </a>
-              <button
-                ref={toggle}
-                type="button"
-                aria-expanded={menuOpen}
-                aria-controls="mobile-menu"
-                onClick={() => (menuOpen ? close(false) : setOpen(true))}
-                className="relative grid h-11 w-11 place-items-center rounded-full bg-ink text-bg lg:hidden"
-              >
-                <span className="sr-only">{menuOpen ? labels.close : labels.menu}</span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-500 ease-[var(--ease-out)] ${
-                    menuOpen ? "rotate-45" : "-translate-y-[3.5px]"
-                  }`}
-                />
-                <span
-                  aria-hidden="true"
-                  className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-500 ease-[var(--ease-out)] ${
-                    menuOpen ? "-rotate-45" : "translate-y-[3.5px]"
-                  }`}
-                />
-              </button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitch current={locale} labels={languageLabels} buttonLabel={labels.languageButton} />
+            <div className="hidden lg:block">
+              <MotionToggle pause={labels.pause} play={labels.play} />
             </div>
+            <div className="hidden lg:block">
+              <ThemeSwitch labels={labels} />
+            </div>
+            <a
+              href="#contact"
+              className="hidden h-10 items-center gap-1.5 rounded-full bg-primary px-5 text-sm font-semibold whitespace-nowrap text-primary-ink transition-transform hover:-translate-y-0.5 lg:inline-flex"
+            >
+              {labels.contact}
+              <ArrowUpRight />
+            </a>
+            <button
+              ref={toggle}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => (menuOpen ? close(false) : setOpen(true))}
+              className="relative grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-ink lg:hidden"
+            >
+              <span className="sr-only">{menuOpen ? labels.close : labels.menu}</span>
+              <span
+                aria-hidden="true"
+                className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-500 ease-[var(--ease-out)] ${
+                  menuOpen ? "rotate-45" : "-translate-y-[3.5px]"
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-500 ease-[var(--ease-out)] ${
+                  menuOpen ? "-rotate-45" : "translate-y-[3.5px]"
+                }`}
+              />
+            </button>
           </div>
         </div>
       </header>

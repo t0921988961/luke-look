@@ -19,7 +19,7 @@ function MarqueeRow({ outline, reverse }: { outline?: boolean; reverse?: boolean
                 >
                   {word}
                 </span>
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-primary md:h-3.5 md:w-3.5" />
+                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-primary md:h-3.5 md:w-3.5" />
               </span>
             ))}
           </div>
@@ -35,7 +35,7 @@ export function Skills({ t, locale, translationNote = "" }: { t: Dict["skills"];
       id="skills"
       data-marquee-host
       aria-labelledby="skills-title"
-      className="relative scroll-mt-20 overflow-x-clip py-24 md:py-36"
+      className="relative scroll-mt-20 pt-32 pb-24 md:pt-48 md:pb-36"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10 xl:px-16">
         <div className="mx-auto max-w-[1312px]">
@@ -57,7 +57,7 @@ export function Skills({ t, locale, translationNote = "" }: { t: Dict["skills"];
                   0{gi + 1}
                 </span>
                 <h3 className="flex items-baseline gap-2 text-[15px] font-bold text-ink">
-                  <span aria-hidden="true" className="font-mono text-[11px] font-normal text-primary xl:hidden">
+                  <span aria-hidden="true" className="label font-normal text-primary xl:hidden">
                     0{gi + 1}
                   </span>
                   {name}
@@ -66,7 +66,7 @@ export function Skills({ t, locale, translationNote = "" }: { t: Dict["skills"];
                   {SKILL_GROUPS[gi].map((s) => (
                     <li
                       key={s}
-                      className="rounded-lg border border-line bg-surface px-2.5 py-1 text-[13px] text-ink-2 transition-colors hover:border-primary/50 hover:text-primary"
+                      className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-ink-2 transition-colors hover:border-primary/50 hover:text-primary"
                     >
                       {s}
                     </li>
@@ -78,7 +78,7 @@ export function Skills({ t, locale, translationNote = "" }: { t: Dict["skills"];
 
           <div data-reveal className="mt-16 grid gap-6 border-t border-line pt-8 text-sm md:grid-cols-12 md:gap-6">
             <div className="md:col-span-5">
-              <h3 className="font-mono text-[11px] font-normal tracking-[0.14em] text-muted uppercase">{t.langTitle}</h3>
+              <h3 className="label text-muted">{t.langTitle}</h3>
               <ul className="mt-3 grid gap-1.5">
                 {t.langs.map((l) => (
                   <li key={l.name} className="flex flex-wrap gap-x-3 text-ink-2">

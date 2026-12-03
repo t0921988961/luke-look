@@ -1,10 +1,10 @@
 /** Abstract, text-free dashboard. The looping theme change starts from the deferred chunk. */
-export function DashboardMock({ note }: { note: string }) {
+export function DashboardMock(_props?: { note?: string }) {
   return (
     <figure data-dashboard="" className="relative">
       <div
         data-mock-theme="light"
-        className="group/mock relative aspect-[16/11] overflow-hidden rounded-[22px] border border-line-strong shadow-[var(--shadow)] transition-colors duration-700 [--m-bg:#f3f5fb] [--m-card:#ffffff] [--m-line:#e3e8f4] [--m-ink:#c9d3ea] [--m-side:#ffffff] data-[mock-theme=dark]:[--m-bg:#0b1122] data-[mock-theme=dark]:[--m-card:#131b33] data-[mock-theme=dark]:[--m-line:#1e2846] data-[mock-theme=dark]:[--m-ink:#2b3a63] data-[mock-theme=dark]:[--m-side:#0f1630]"
+        className="group/mock relative aspect-[16/10] w-full overflow-hidden rounded-[24px] border border-line-strong shadow-[var(--shadow)] transition-colors duration-700 [--m-bg:var(--mock-light-bg)] [--m-card:var(--mock-light-card)] [--m-line:var(--mock-light-line)] [--m-ink:var(--mock-light-ink)] [--m-side:var(--mock-light-side)] data-[mock-theme=dark]:[--m-bg:var(--mock-dark-bg)] data-[mock-theme=dark]:[--m-card:var(--mock-dark-card)] data-[mock-theme=dark]:[--m-line:var(--mock-dark-line)] data-[mock-theme=dark]:[--m-ink:var(--mock-dark-ink)] data-[mock-theme=dark]:[--m-side:var(--mock-dark-side)]"
         style={{ background: "var(--m-bg)" }}
       >
         <div
@@ -12,19 +12,23 @@ export function DashboardMock({ note }: { note: string }) {
           style={{ background: "var(--m-side)", borderColor: "var(--m-line)" }}
         >
           <div className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#ff7a57]" />
-            <span className="h-2 w-2 rounded-full bg-[#ffc4a8]" />
-            <span className="h-2 w-2 rounded-full bg-[#9db7ff]" />
+            <span className="h-2 w-2 rounded-full" style={{ background: "var(--mock-dot-a)" }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: "var(--mock-dot-b)" }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: "var(--mock-dot-c)" }} />
           </div>
-          <div className="flex items-center gap-1.5 font-mono text-[9px] font-medium sm:text-[10px]">
+          <div className="flex items-center gap-1.5 text-[10px] font-medium sm:text-xs">
             <span
               className="rounded-full px-2 py-0.5 transition-colors duration-500"
               data-mock-lang=""
-              style={{ background: "var(--m-line)", color: "#27324f" }}
+              style={{ background: "var(--m-line)", color: "var(--mock-chip-ink)" }}
             >
-              LTR · EN
+              LTR / EN
             </span>
-            <span data-mock-mode="" className="rounded-full bg-[#2456f0] px-2 py-0.5 text-white">
+            <span
+              data-mock-mode=""
+              className="rounded-full px-2 py-0.5 text-primary-ink"
+              style={{ background: "var(--primary)" }}
+            >
               Light
             </span>
           </div>
@@ -36,12 +40,15 @@ export function DashboardMock({ note }: { note: string }) {
               className="flex w-[18%] flex-col gap-[6%] border-r p-[3%] transition-colors duration-700"
               style={{ background: "var(--m-side)", borderColor: "var(--m-line)" }}
             >
-              <span className="h-[5%] w-[70%] rounded-full bg-[#2456f0]" />
+              <span className="h-[5%] w-[70%] rounded-full" style={{ background: "var(--primary)" }} />
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <span
                   key={i}
                   className="h-[3.2%] rounded-full transition-colors duration-700"
-                  style={{ width: `${[80, 62, 72, 55, 68, 50][i]}%`, background: i === 1 ? "#7fa6ff" : "var(--m-ink)" }}
+                  style={{
+                    width: `${[80, 62, 72, 55, 68, 50][i]}%`,
+                    background: i === 1 ? "var(--sky)" : "var(--m-ink)",
+                  }}
                 />
               ))}
             </div>
@@ -58,7 +65,7 @@ export function DashboardMock({ note }: { note: string }) {
                     className="h-[20%] origin-left rounded-full"
                     style={{
                       width: `${[70, 52, 60][i]}%`,
-                      background: i === 0 ? "#2456f0" : i === 1 ? "#7fa6ff" : "#ff7a57",
+                      background: i === 0 ? "var(--primary)" : i === 1 ? "var(--sky)" : "var(--warm)",
                     }}
                   />
                 </div>
@@ -67,11 +74,11 @@ export function DashboardMock({ note }: { note: string }) {
                 className="col-span-2 row-span-1 rounded-xl p-[3%] transition-colors duration-700"
                 style={{ background: "var(--m-card)" }}
               >
-                <svg viewBox="0 0 300 120" className="h-full w-full" preserveAspectRatio="none">
+                <svg aria-hidden="true" viewBox="0 0 300 120" className="h-full w-full" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="mock-area" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0" stopColor="#2456f0" stopOpacity=".28" />
-                      <stop offset="1" stopColor="#2456f0" stopOpacity="0" />
+                      <stop offset="0" stopColor="var(--primary)" stopOpacity=".28" />
+                      <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   {[30, 60, 90].map((y) => (
@@ -92,7 +99,7 @@ export function DashboardMock({ note }: { note: string }) {
                     data-mock-line
                     d="M0 96C30 90 45 70 75 72s45 18 75 4 40-46 75-48 50 14 75 6"
                     fill="none"
-                    stroke="#2456f0"
+                    stroke="var(--primary)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
@@ -100,7 +107,7 @@ export function DashboardMock({ note }: { note: string }) {
                   <path
                     d="M0 104C40 100 60 92 90 94s50 6 80-6 50-20 80-18 35 6 50 2"
                     fill="none"
-                    stroke="#ff7a57"
+                    stroke="var(--warm)"
                     strokeWidth="1.5"
                     strokeDasharray="4 5"
                     vectorEffect="non-scaling-stroke"
@@ -112,6 +119,7 @@ export function DashboardMock({ note }: { note: string }) {
                 style={{ background: "var(--m-card)" }}
               >
                 <svg
+                  aria-hidden="true"
                   viewBox="0 0 100 160"
                   className="absolute inset-0 h-full w-full"
                   preserveAspectRatio="xMidYMid slice"
@@ -130,8 +138,8 @@ export function DashboardMock({ note }: { note: string }) {
                     [74, 128],
                   ].map(([x, y], i) => (
                     <g key={i} data-mock-dot style={{ transformOrigin: `${x}px ${y}px` }}>
-                      <circle cx={x} cy={y} r="9" fill={i === 1 ? "#ff7a57" : "#2456f0"} opacity=".16" />
-                      <circle cx={x} cy={y} r="3.6" fill={i === 1 ? "#ff7a57" : "#2456f0"} />
+                      <circle cx={x} cy={y} r="9" fill={i === 1 ? "var(--warm)" : "var(--primary)"} opacity=".16" />
+                      <circle cx={x} cy={y} r="3.6" fill={i === 1 ? "var(--warm)" : "var(--primary)"} />
                     </g>
                   ))}
                 </svg>
@@ -145,7 +153,10 @@ export function DashboardMock({ note }: { note: string }) {
                     key={i}
                     data-mock-bar
                     className="flex-1 origin-bottom rounded-t-[3px]"
-                    style={{ height: `${h}%`, background: i === 5 ? "#ff7a57" : i % 2 ? "#7fa6ff" : "#2456f0" }}
+                    style={{
+                      height: `${h}%`,
+                      background: i === 5 ? "var(--warm)" : i % 2 ? "var(--sky)" : "var(--primary)",
+                    }}
                   />
                 ))}
               </div>
@@ -153,10 +164,15 @@ export function DashboardMock({ note }: { note: string }) {
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 flex items-center gap-2 font-mono text-[11px] tracking-wide text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-warm" />
-        {note}
-      </figcaption>
     </figure>
+  );
+}
+
+export function DashboardMockNote({ note }: { note: string }) {
+  return (
+    <p className="label mt-3 flex items-center gap-2 text-xs text-muted">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[2px] bg-warm" />
+      {note}
+    </p>
   );
 }
