@@ -29,7 +29,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <ConsentLoader labels={t.consent} />
       <SiteHeader locale={locale} labels={t.nav} languageLabels={getLanguageLabels()} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero t={t.hero} locale={locale} />
+        <Hero t={t.hero} locale={locale} productNote={t.work.illustrationNote} />
         <About t={t.about} locale={locale} />
         <Experience t={t.experience} locale={locale} />
         <Work t={t.work} locale={locale} />

@@ -3,8 +3,8 @@ import { OpenPrivacyFromHash } from "@/components/islands/OpenPrivacyFromHash";
 
 export function PrivacyDetails({ title, paragraphs, settings }: { title: string; paragraphs: string[]; settings: string }) {
   return (
-    <details id="privacy" className="max-w-xl text-sm text-white/75">
-      <summary className="cursor-pointer font-medium text-white/90">{title}</summary>
+    <details id="privacy" className="max-w-xl text-sm text-ink-2">
+      <summary className="cursor-pointer font-medium text-ink">{title}</summary>
       <div className="mt-3 grid gap-3 leading-relaxed">
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

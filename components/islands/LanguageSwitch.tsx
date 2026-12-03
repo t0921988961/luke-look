@@ -48,7 +48,7 @@ export function LanguageLinks({
               className={itemClassName(active)}
             >
               <span>{labels[l].label}</span>
-              <span className="font-mono text-[11px] tracking-wider text-muted uppercase" aria-hidden="true">
+              <span className="text-xs text-muted" aria-hidden="true">
                 {localeCode(l)}
               </span>
             </a>
@@ -121,7 +121,7 @@ export function LanguageSwitch({
           labels={labels}
           itemClassName={(active) =>
             `flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2 text-left text-sm transition-colors ${
-              active ? "bg-primary-soft text-primary" : "text-ink hover:bg-bg-2"
+              active ? "border border-primary text-primary" : "text-ink hover:bg-bg-2"
             }`
           }
         />

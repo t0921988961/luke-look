@@ -1,0 +1,39 @@
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-color: var(--muted) var(--bg);
+  scroll-padding-top: var(--space-3xl);
+}
+
+body {
+  caret-color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus, var(--primary));
+  outline-offset: 2px;
+  transition: none;
+}
+
+button:active:not(:disabled),
+a.btn:active,
+.btn:active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.display,
+h1.display,
+h2.display {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}

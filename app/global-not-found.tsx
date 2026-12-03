@@ -12,17 +12,13 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="zh-Hant-TW" data-theme="light" suppressHydrationWarning className={`${latinClassName} antialiased`}>
+    <html lang="zh-Hant-TW" data-theme="dark" suppressHydrationWarning className={`${latinClassName} antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <link rel="preload" href={tcBold} as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <main className="relative isolate flex min-h-[100svh] flex-col overflow-hidden px-5 py-8 md:px-10 xl:px-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 [background:radial-gradient(60%_45%_at_68%_70%,rgb(255_190_150/0.3),transparent_70%),radial-gradient(70%_60%_at_20%_90%,rgb(70_120_255/0.18),transparent_70%)] dark:[background:radial-gradient(60%_45%_at_68%_70%,rgb(255_140_100/0.12),transparent_70%),radial-gradient(70%_60%_at_20%_90%,rgb(80_120_255/0.22),transparent_70%)]"
-          />
+        <main className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg px-5 py-8 md:px-10 xl:px-16">
           <Link href="/" className="flex w-fit items-center gap-2.5">
             <LogoMark className="h-8 w-8" gradientId="lm-404" />
             <span className="text-[15px] leading-none font-bold tracking-tight">
@@ -31,8 +27,7 @@ export default function GlobalNotFound() {
           </Link>
 
           <div className="mx-auto flex w-full max-w-[1312px] flex-1 flex-col justify-center py-16">
-            <p className="font-mono text-xs tracking-[0.16em] text-primary">(404)</p>
-            <h1 className="display mt-6 text-[clamp(2.6rem,8vw,6.5rem)] text-ink">找不到這個頁面。</h1>
+            <h1 className="display text-[clamp(2.6rem,8vw,6.5rem)] text-ink">找不到這個頁面。</h1>
             <p lang="en" className="mt-3 text-[clamp(1.25rem,3vw,2rem)] font-semibold tracking-tight text-ink-2">
               This page doesn’t exist.
             </p>

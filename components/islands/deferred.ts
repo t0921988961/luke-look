@@ -40,7 +40,7 @@ const COPY_SVG =
 const CHECK_SVG =
   '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const ARROW_SVG =
-  '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-sky transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /** Assembles the address only after the click. Nothing is in the server HTML. */
 export function startEmail(): () => void {
@@ -76,7 +76,7 @@ export function startEmail(): () => void {
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className =
-      "inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
+      "inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-ink-2 transition-colors hover:border-primary hover:text-ink";
     copy.innerHTML = `${COPY_SVG}<span>${button.dataset.copyLabel ?? ""}</span>`;
     copy.addEventListener("click", async () => {
       const span = copy.querySelector("span");
@@ -103,7 +103,7 @@ export function startEmail(): () => void {
     const send = document.createElement("a");
     send.href = getMailtoHref();
     send.className =
-      "group inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm text-white/85 transition-colors hover:border-white hover:text-white";
+      "group inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-ink-2 transition-colors hover:border-primary hover:text-ink";
     send.setAttribute("data-track", "contact_click");
     send.setAttribute("data-param-method", "email");
     send.setAttribute("data-param-location", "contact");
@@ -215,8 +215,8 @@ export function startDashboard(): () => void {
     if (theme) theme.dataset.mockTheme = dark ? "dark" : "light";
     const lang = scope.querySelector<HTMLElement>("[data-mock-lang]");
     if (lang) {
-      lang.textContent = rtl ? "RTL · עברית" : "LTR · EN";
-      lang.style.color = dark ? "#c3cde6" : "#27324f";
+      lang.textContent = rtl ? "RTL / עברית" : "LTR / EN";
+      lang.style.color = dark ? "var(--mock-chip-ink-dark)" : "var(--mock-chip-ink)";
     }
     const mode = scope.querySelector("[data-mock-mode]");
     if (mode) mode.textContent = dark ? "Dark" : "Light";

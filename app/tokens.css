@@ -1,0 +1,197 @@
+/* Kiln tokens mapped to this project's existing utility names.
+ * Latin display: Boska. Body: Geist. CJK: Noto Sans TC/JP/KR (locale faces). */
+
+@theme static {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 6vw + 1rem, 5.75rem);
+  --text-section: clamp(2.25rem, 3vw + 1rem, 4rem);
+  --text-title: clamp(1.35rem, 1vw + 0.9rem, 1.75rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(72% 0.15 27);
+  --color-success: oklch(76% 0.13 150);
+  --color-paper: oklch(13% 0.012 40);
+  --color-paper-2: oklch(17.5% 0.016 40);
+  --color-paper-3: oklch(22% 0.018 40);
+  --color-ink: oklch(94% 0.02 80);
+  --color-ink-2: oklch(84% 0.025 70);
+  --color-muted: oklch(72% 0.03 60);
+  --color-rule: oklch(96% 0.01 80 / 0.12);
+  --color-accent: oklch(70% 0.2 45);
+  --color-accent-ink: oklch(14% 0.02 40);
+  --color-focus: oklch(76% 0.19 56);
+  --color-shine: oklch(100% 0 0 / 0.22);
+  --font-display: var(--font-boska), var(--font-cjk), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-geist), var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-card: 28px;
+  --radius-well: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5);
+  --tracking-display: -0.02em;
+}
+
+:root {
+  /* Kiln ember (default dark workshop) — used when data-theme=dark */
+  color-scheme: dark;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 28px;
+  --section-gap-s: 120px;
+  --section-gap: 160px;
+  --section-gap-l: 200px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+  --display-weight: 500;
+  --heat-0: oklch(12% 0.012 40);
+  --heat-1: oklch(22% 0.07 22);
+  --heat-2: oklch(40% 0.16 27);
+  --heat-3: oklch(60% 0.21 36);
+  --heat-4: oklch(76% 0.19 56);
+  --heat-5: oklch(89% 0.14 78);
+  --heat-6: oklch(98% 0.04 95);
+  --font-cjk: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
+
+  /* Project aliases — ember */
+  --bg: oklch(13% 0.012 40);
+  --bg-2: oklch(17.5% 0.016 40);
+  --surface: oklch(22% 0.018 40);
+  --ink: oklch(94% 0.02 80);
+  --ink-2: oklch(84% 0.025 70);
+  --muted: oklch(72% 0.03 60);
+  --line: oklch(96% 0.01 80 / 0.12);
+  --line-strong: oklch(96% 0.01 80 / 0.22);
+  --primary: oklch(70% 0.2 45);
+  --primary-strong: oklch(76% 0.19 56);
+  --primary-ink: oklch(14% 0.02 40);
+  --primary-soft: oklch(22% 0.07 22);
+  --sky: oklch(76% 0.19 56);
+  --warm: oklch(70% 0.2 45);
+  --deep: oklch(10% 0.01 40);
+  --deep-2: oklch(8% 0.008 40);
+  --shadow: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5);
+  --shine: oklch(100% 0 0 / 0.18);
+  --mock-dot-a: oklch(70% 0.2 45);
+  --mock-dot-b: oklch(84% 0.025 70);
+  --mock-dot-c: oklch(76% 0.19 56);
+  --mock-chip-ink: oklch(28% 0.02 40);
+  --mock-chip-ink-dark: oklch(84% 0.025 70);
+  --mock-light-bg: oklch(96.5% 0.014 80);
+  --mock-light-card: oklch(99% 0.005 80);
+  --mock-light-line: oklch(20% 0.02 40 / 0.14);
+  --mock-light-ink: oklch(72% 0.03 60);
+  --mock-light-side: oklch(93% 0.016 78);
+  --mock-dark-bg: oklch(13% 0.012 40);
+  --mock-dark-card: oklch(17.5% 0.016 40);
+  --mock-dark-line: oklch(96% 0.01 80 / 0.12);
+  --mock-dark-ink: oklch(72% 0.03 60);
+  --mock-dark-side: oklch(10% 0.01 40);
+  --logo-stop-0: oklch(70% 0.2 45);
+  --logo-stop-1: oklch(40% 0.16 27);
+  --logo-mark: oklch(94% 0.02 80);
+  --logo-dot: oklch(76% 0.19 56);
+  --on-deep: oklch(94% 0.02 80);
+  --on-deep-2: oklch(84% 0.025 70);
+  --on-deep-muted: oklch(72% 0.03 60);
+}
+
+/* Kiln bisque — light colourway for data-theme=light */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(96.5% 0.014 80);
+  --color-paper-2: oklch(93% 0.016 78);
+  --color-paper-3: oklch(89% 0.02 75);
+  --color-ink: oklch(20% 0.02 40);
+  --color-ink-2: oklch(32% 0.02 40);
+  --color-muted: oklch(48% 0.02 50);
+  --color-rule: oklch(20% 0.02 40 / 0.14);
+  --color-accent: oklch(54% 0.17 62);
+  --color-accent-ink: oklch(96.5% 0.014 80);
+  --color-focus: oklch(54% 0.17 62);
+  --bg: oklch(96.5% 0.014 80);
+  --bg-2: oklch(93% 0.016 78);
+  --surface: oklch(98% 0.01 80);
+  --ink: oklch(20% 0.02 40);
+  --ink-2: oklch(32% 0.02 40);
+  --muted: oklch(48% 0.02 50);
+  --line: oklch(20% 0.02 40 / 0.14);
+  --line-strong: oklch(20% 0.02 40 / 0.24);
+  --primary: oklch(54% 0.17 62);
+  --primary-strong: oklch(46% 0.16 55);
+  --primary-ink: oklch(96.5% 0.014 80);
+  --primary-soft: oklch(90% 0.035 75);
+  --sky: oklch(54% 0.17 62);
+  --warm: oklch(54% 0.17 62);
+  --deep: oklch(20% 0.02 40);
+  --deep-2: oklch(14% 0.018 40);
+  --shadow: 0 30px 60px -28px oklch(20% 0.02 40 / 0.18);
+  --shine: oklch(100% 0 0 / 0.35);
+  --heat-0: oklch(90% 0.035 75);
+  --heat-1: oklch(78% 0.08 60);
+  --heat-2: oklch(64% 0.14 50);
+  --heat-3: oklch(54% 0.17 62);
+  --heat-4: oklch(46% 0.16 55);
+  --heat-5: oklch(36% 0.12 40);
+  --heat-6: oklch(22% 0.04 40);
+  --logo-stop-0: oklch(54% 0.17 62);
+  --logo-stop-1: oklch(36% 0.12 40);
+  --logo-mark: oklch(96.5% 0.014 80);
+  --logo-dot: oklch(54% 0.17 62);
+  --on-deep: oklch(94% 0.02 80);
+  --on-deep-2: oklch(84% 0.025 70);
+  --on-deep-muted: oklch(72% 0.03 60);
+}
+
+:lang(ja) {
+  --font-cjk: "Noto Sans JP", "Hiragino Sans", "Yu Gothic";
+}
+:lang(ko) {
+  --font-cjk: "Noto Sans KR", "Noto Sans TC", "Apple SD Gothic Neo", "Malgun Gothic";
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 112px;
+    --section-gap-l: 140px;
+  }
+}
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 64px;
+    --section-gap: 88px;
+    --section-gap-l: 112px;
+    --gap-columns: 16px;
+  }
+}

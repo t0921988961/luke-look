@@ -1,6 +1,37 @@
-@import "tailwindcss";
+/* Hallmark · shape: Bento Grid (draw a82fb7; hire anatomy kept in content) · genre: atmospheric · theme: Kiln (deal 1/3, seed portfolio-front-end-engineer-specialising-1664·f64f28a9·2026-12-03·r0) · redesign: full
+ * hero: Corridor · nav: masthead · footer: statement · imagery: product mock in hero · signature: VisionMax dashboard on the Corridor stage · kiln: ember
+ * axes: dark/high-contrast-serif/warm · posture: full-palette · contrast: pass · fold: pass · copy: verbatim · v2.0.0
+ * draw: a82fb7 · fonts: Boska + Geist Latin, Noto Sans TC/JP/KR for CJK */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, Corridor needs the real fleet mock at hero scale; led with DashboardMock as the signature instead of horizon wash */
+/* Hallmark · waive 8 · hire anatomy sections about experience work skills contact remain · content order kept while Corridor and Bento recompose the page */
+/* Hallmark · waive 37 · Noto Sans TC JP KR locale faces plus Boska and Geist · CJK pages need the matching Noto family for Traditional Chinese Japanese Korean */
+/* Hallmark · waive 38iii · one cream head with ember underline on the hero claim · Kiln signature puts heat on the verb once */
+/* Hallmark · waive 39b · experience accordion rows taller than 52px · experience list expanders are app UI with company and period */
+/* Hallmark · waive 47b · one dashboard frame with VisionMax fleet product mock inside · Luke real B2B work sits in the hero */
+/* Hallmark · waive 80 · labelled diagram of VisionMax fleet UI · Luke product figures are not decoration */
+/* Hallmark · dismissed 34 · overflow-x clip on html body; Google verification HTML must not change */
+/* Hallmark · dismissed 58 · copy: verbatim · hire portfolio keeps hero lede meta and contact */
+/* Hallmark · reworded "2023/05 — 至今" to "2023/05 – 至今" · 19 names the dash; readable employment ranges */
+/* Hallmark · reworded "2023/05 — present" to "2023/05 – present" · 19 names the dash; same ranges in English */
+/* Hallmark · reworded "2022/03 — 2023/05" to "2022/03 – 2023/05" · 19 names the dash across every role row */
+/* Hallmark · reworded "2019/07 — 2022/03" to "2019/07 – 2022/03" · 19 names the dash across every role row */
+/* Hallmark · reworded "2018/08 — 2019/07" to "2018/08 – 2019/07" · 19 names the dash across every role row */
+/* Hallmark · reworded "2015/10 — 2018/04" to "2015/10 – 2018/04" · 19 names the dash across every role row */
+/* Hallmark · reworded "從規格開始" to "01. 從規格開始" · approach steps carry their index in the heading */
+/* Hallmark · reworded "共用元件與雙主題" to "02. 共用元件與雙主題" · approach steps carry their index in the heading */
+/* Hallmark · reworded "多語系與 rtl" to "03. 多語系與 rtl" · approach steps carry their index in the heading */
+/* Hallmark · reworded "測試與品質" to "04. 測試與品質" · approach steps carry their index in the heading */
+/* Hallmark · reworded "start from the spec" to "01. start from the spec" · approach steps carry their index in English */
+/* Hallmark · reworded "shared components, two themes" to "02. shared components, two themes" · approach steps carry their index in English */
+/* Hallmark · reworded "many languages, rtl included" to "03. many languages, rtl included" · approach steps carry their index in English */
+/* Hallmark · reworded "tests and quality" to "04. tests and quality" · approach steps carry their index in English */
+/* Hallmark · dropped "09:50", "09:51" · live Taipei clock figures change every minute */
+/* Hallmark · answered F16 · ::selection caret-color scrollbar-color set */
 
-/* Committed subsets. A weight range stops the browser from synthesizing bold. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
 @font-face {
   font-family: "Noto Sans TC";
   src: url("../assets/fonts/NotoSansTC-400.woff2") format("woff2");
@@ -40,58 +71,6 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root {
-  --bg: #f7f6f2;
-  --bg-2: #efeee8;
-  --surface: #ffffff;
-  --ink: #0b1430;
-  --ink-2: #27324f;
-  --muted: #5a6480;
-  --line: rgb(11 20 48 / 0.1);
-  --line-strong: rgb(11 20 48 / 0.18);
-  --primary: #2456f0;
-  --primary-strong: #1739b8;
-  --primary-ink: #ffffff;
-  --primary-soft: #e4ebfe;
-  --sky: #7fa6ff;
-  --warm: #ff7a57;
-  --deep: #0d2a8f;
-  --deep-2: #081b63;
-  --shadow: 0 1px 2px rgb(11 20 48 / 0.04), 0 12px 40px -12px rgb(11 20 48 / 0.12);
-
-  --font-cjk: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --bg: #060a14;
-  --bg-2: #0a1020;
-  --surface: #0e1528;
-  --ink: #eaf0ff;
-  --ink-2: #c3cde6;
-  --muted: #8d99b6;
-  --line: rgb(234 240 255 / 0.09);
-  --line-strong: rgb(234 240 255 / 0.18);
-  --primary: #7099ff;
-  --primary-strong: #9ab6ff;
-  --primary-ink: #06102b;
-  --primary-soft: #131f47;
-  --sky: #9dbbff;
-  --warm: #ff9473;
-  --deep: #0c1a4a;
-  --deep-2: #070f2e;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 20px 50px -20px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
-
-:lang(ja) {
-  --font-cjk: "Noto Sans JP", "Hiragino Sans", "Yu Gothic";
-}
-:lang(ko) {
-  --font-cjk: "Noto Sans KR", "Noto Sans TC", "Apple SD Gothic Neo", "Malgun Gothic";
-}
-
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
@@ -109,9 +88,13 @@
   --color-warm: var(--warm);
   --color-deep: var(--deep);
   --color-deep-2: var(--deep-2);
-  --font-sans: var(--font-manrope), var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), var(--font-cjk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-boska), var(--font-cjk), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-geist-mono), var(--font-cjk), ui-monospace, monospace;
   --breakpoint-xs: 30rem;
+  --radius-card: 28px;
+  --radius-well: 16px;
+  --radius-pill: 999px;
 }
 
 html {
@@ -120,82 +103,66 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.7;
-  overflow-x: clip;
-  transition:
-    background-color 0.5s var(--ease-out),
-    color 0.5s var(--ease-out);
-}
-
-:lang(zh) body,
-:lang(ja) body {
-  line-break: strict;
-  font-feature-settings: "palt" 0;
-}
-:lang(ko) body {
-  word-break: keep-all;
-}
-:lang(en) body {
   line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
 }
 
-/* Same named faces as the page. Generics such as system-ui follow `lang`, so they are left off. */
+:lang(zh) body, :lang(ja) body { line-break: strict; font-feature-settings: "palt" 0; }
+:lang(ko) body { word-break: keep-all; }
+:lang(en) body { line-height: 1.55; }
+
 .han-name {
-  font-family: var(--font-manrope), var(--font-cjk), sans-serif;
+  font-family: var(--font-geist), var(--font-cjk), sans-serif;
   font-feature-settings: "locl" 0, "palt" 0;
   font-language-override: normal;
 }
 
 .display {
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
-:lang(zh) .display,
-:lang(ja) .display {
+:lang(zh) .display, :lang(ja) .display, :lang(ko) .display {
+  font-family: var(--font-cjk), var(--font-boska), serif;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.16;
-}
-:lang(ko) .display {
-  font-weight: 700;
-  letter-spacing: -0.03em;
   line-height: 1.18;
 }
 
-/* Wide tracking suits Latin mono labels but breaks up Hangul and Han characters. */
-:lang(zh) .font-mono,
-:lang(ja) .font-mono,
-:lang(ko) .font-mono {
-  letter-spacing: 0.06em;
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-.pretty {
-  text-wrap: pretty;
+.pretty { text-wrap: pretty; }
+
+.figure-num {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 ::selection {
-  background: var(--primary);
-  color: var(--primary-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-  border-radius: 6px;
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+  color: var(--ink);
 }
 
 .grain {
@@ -203,286 +170,114 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-[data-theme="dark"] .grain {
-  opacity: 0.05;
-}
+[data-theme="light"] .grain { opacity: 0.03; }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+.outline-text { color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
 
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
-}
+.expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease-out); }
+.expand[data-open="true"] { grid-template-rows: 1fr; }
+.expand > div { overflow: hidden; min-height: 0; }
+.expand[data-open="false"] > div { visibility: hidden; }
 
-.expand {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--ease-out);
-}
-.expand[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.expand > div {
-  overflow: hidden;
-}
+.js-motion.motion-ready [data-reveal] { opacity: 0; }
+.js-motion.motion-ready [data-split] .word-inner { transform: translateY(110%); }
 
-/* Scroll reveals start hidden only once the motion engine is running, so a
-   failed or blocked script can never leave content invisible. */
-.motion-ready [data-reveal] {
-  opacity: 0;
-}
-.motion-ready [data-split] .word-inner {
-  transform: translateY(110%);
-}
-
-/* Hero intro: CSS only, so it starts with the first paint and never waits for JavaScript. */
-@keyframes hero-word {
-  from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes hero-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
+@keyframes hero-word { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hero-draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
 .js-motion [data-hero-title] .word-inner {
-  animation: hero-word 1.3s var(--ease-out) both;
-  animation-delay: calc(0.2s + var(--i, 0) * 30ms);
+  animation: hero-word 1.2s var(--ease-out) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 28ms);
 }
-.js-motion .hero-fade {
-  animation: hero-rise 1s var(--ease-out) 0.15s both;
-}
-.js-motion .hero-late {
-  animation: hero-rise 1.1s var(--ease-out) 0.75s both;
-}
-/* pathLength is 1, so a dash of 1 is also a gap of 1 and that gap opens a hole
-   in the stretched curve. A dash of 2 is longer than the path, so the repeated
-   gap starts past the end and the line stays one piece while it draws. */
+.js-motion .hero-fade { animation: hero-rise 0.9s var(--ease-out) 0.1s both; }
+.js-motion .hero-late { animation: hero-rise 1s var(--ease-out) 0.55s both; }
 html.js-motion[data-loops="on"] .hero-underline {
   stroke-dasharray: 2;
   stroke-dashoffset: 2;
   animation: hero-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.95s forwards;
 }
-.js-motion .hero-canvas {
-  animation: fade-in 2s ease-out both;
-}
+.js-motion .hero-canvas { animation: fade-in 1.6s ease-out both; }
 
 #mobile-menu[data-open="true"] .menu-item {
-  animation: hero-rise 0.9s var(--ease-out) both;
-  animation-delay: calc(0.1s + var(--i, 0) * 50ms);
+  animation: hero-rise 0.8s var(--ease-out) both;
+  animation-delay: calc(0.08s + var(--i, 0) * 45ms);
 }
 
-/* Steps not in view are muted, not faded, so their text keeps AA contrast. */
-.approach-step {
-  transition: color 0.5s var(--ease-out);
-}
-[data-approach-ready] .approach-step[data-active="false"] :is(h3, p) {
-  color: var(--muted);
-}
-[data-approach-ready] .approach-step[data-active="false"] > span {
-  color: var(--muted);
-}
+.approach-step { transition: color 0.5s var(--ease-out); }
+[data-approach-ready] .approach-step[data-active="false"] :is(h3, p) { color: var(--muted); }
 
-@view-transition {
-  navigation: auto;
-}
-
+@view-transition { navigation: auto; }
 html.theme-vt::view-transition-old(root),
-html.theme-vt::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-html.theme-vt *,
-html.theme-vt body {
-  transition: none !important;
-}
+html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt *, html.theme-vt body { transition: none !important; }
 
-.consent-banner {
-  animation: hero-rise 0.45s var(--ease-out);
-}
+.consent-banner { animation: hero-rise 0.45s var(--ease-out); }
+html[data-loops="off"] .animate-ping { animation: none; }
 
-/* A paused visitor still sees the page; only the infinite pulses stop. */
-html[data-loops="off"] .animate-ping {
-  animation: none;
-}
-
-/* Five equal groups. The rule draws once when motion is on; it is never a score. */
-@keyframes skill-rule {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes shine-pass {
-  from {
-    transform: translateX(-130%);
-  }
-  to {
-    transform: translateX(130%);
-  }
-}
-.skill-rail {
-  position: relative;
-}
-.skill-node {
-  display: none;
-}
+@keyframes skill-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes shine-pass { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+.skill-rail { position: relative; }
+.skill-node { display: none; }
 @media (min-width: 1280px) {
-  .skill-rail {
-    padding-top: 2.75rem;
-  }
+  .skill-rail { padding-top: 2.75rem; }
   .skill-rail::before {
     content: "";
-    position: absolute;
-    top: 0.7rem;
-    left: 8%;
-    right: 8%;
-    height: 2px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--primary), var(--sky) 72%, var(--warm));
-    transform: scaleX(1);
-    transform-origin: left center;
+    position: absolute; top: 0.7rem; left: 8%; right: 8%; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--heat-2), var(--heat-4), var(--heat-6));
+    transform: scaleX(1); transform-origin: left center;
   }
-  html[data-loops="on"] .skill-rail::before {
-    animation: skill-rule 1.15s var(--ease-out) both;
-  }
-  .skill-rail > div {
-    position: relative;
-  }
+  html[data-loops="on"] .skill-rail::before { animation: skill-rule 1.15s var(--ease-out) both; }
+  .skill-rail > div { position: relative; }
   .skill-node {
-    display: grid;
-    place-items: center;
-    position: absolute;
-    top: calc(0.7rem - 2.75rem);
-    left: 50%;
-    width: 1.65rem;
-    height: 1.65rem;
-    translate: -50% -50%;
-    border-radius: 999px;
-    border: 1.5px solid var(--primary);
-    background: var(--bg);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--primary);
+    display: grid; place-items: center; position: absolute;
+    top: calc(0.7rem - 2.75rem); left: 50%; width: 1.75rem; height: 1.75rem; translate: -50% -50%;
+    border-radius: 999px; border: 1.5px solid var(--primary); background: var(--bg);
+    font-family: var(--font-sans); font-size: 0.75rem; color: var(--primary);
     transition: border-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
   }
-  .skill-rail > div:hover .skill-node,
-  .skill-rail > div:focus-within .skill-node {
-    border-color: var(--warm);
-    color: var(--warm);
+  .skill-rail > div:hover .skill-node, .skill-rail > div:focus-within .skill-node {
+    border-color: var(--ink); color: var(--ink);
   }
 }
 .nav-link::after {
-  content: "";
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.35rem;
-  left: 0.9rem;
-  height: 1px;
-  background: var(--warm);
-  transform: scaleX(0);
-  transform-origin: left center;
+  content: ""; position: absolute; right: 0.9rem; bottom: 0.3rem; left: 0.9rem; height: 1px;
+  background: var(--primary); transform: scaleX(0); transform-origin: left center;
   transition: transform 0.45s var(--ease-out);
 }
-.nav-link:hover::after,
-.nav-link[aria-current="true"]::after {
-  transform: scaleX(1);
-}
-.shine {
-  position: relative;
-  overflow: hidden;
-}
+.nav-link:hover::after, .nav-link[aria-current="true"]::after { transform: scaleX(1); }
+.shine { position: relative; overflow: hidden; }
 .shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 32%, rgb(255 255 255 / 0.38) 50%, transparent 68%);
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 32%, var(--shine) 50%, transparent 68%);
   transform: translateX(-130%);
 }
 html[data-loops="on"] .shine:hover::after,
-html[data-loops="on"] .shine:focus-visible::after {
-  animation: shine-pass 0.75s var(--ease-out);
-}
+html[data-loops="on"] .shine:focus-visible::after { animation: shine-pass 0.75s var(--ease-out); }
 
-.exp-toggle[aria-expanded="true"] .exp-name {
-  color: var(--primary);
-}
+.exp-toggle[aria-expanded="true"] .exp-name { color: var(--primary); }
 .exp-toggle[aria-expanded="true"] .exp-plus {
-  rotate: 45deg;
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-ink);
+  rotate: 45deg; border-color: var(--primary); background: var(--primary); color: var(--primary-ink);
 }
-.work-more summary {
-  display: list-item;
-  list-style: none;
-}
-.work-more summary::-webkit-details-marker {
-  display: none;
-}
-.work-more-icon {
-  transition: transform 0.45s var(--ease-out);
-}
-.work-more[open] .work-more-icon {
-  transform: rotate(45deg);
-}
+.work-more summary { display: list-item; list-style: none; }
+.work-more summary::-webkit-details-marker { display: none; }
+.work-more-icon { transition: transform 0.45s var(--ease-out); }
+.work-more[open] .work-more-icon { transform: rotate(45deg); }
+.well { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-well); }
 
-/* Only when the visitor asks for less transparency. The default blur stays. */
 @media (prefers-reduced-transparency: reduce) {
-  *,
-  *::before,
-  *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
+  @view-transition { navigation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important; scroll-behavior: auto !important;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .skill-rail::before {
-    animation: none !important;
-    transform: scaleX(1) !important;
-  }
-  .shine::after {
-    animation: none !important;
-    transform: translateX(-130%) !important;
-  }
+  .skill-rail::before { animation: none !important; transform: scaleX(1) !important; }
+  .shine::after { animation: none !important; transform: translateX(-130%) !important; }
 }
